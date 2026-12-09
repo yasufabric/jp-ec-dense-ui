@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>北海道みのり商店｜産地直送・お取り寄せ【デモ】</title>
+<link rel="stylesheet" href="../jp-ec.css">
+<style>
+  body { background: #f2f2f2; }
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 8px; }
+  .hero .jp-banner { position: relative; text-align: left; padding: 18px 120px 20px 18px; min-height: 190px; display: flex; flex-direction: column; justify-content: center; }
+  .hero .jp-banner__title { font-size: clamp(26px, 4vw, 38px); -webkit-text-stroke: 0; text-shadow: 1px 2px 0 rgba(0,0,0,.3); }
+  .hero__side { display: grid; gap: 8px; }
+  .hero__side a { display: flex; flex-direction: column; justify-content: center; text-decoration: none; padding: 10px; border: 1px solid var(--jp-line); background: var(--jp-cream); color: var(--jp-text); min-height: 90px; }
+  .hero__side a b { color: var(--jp-red-dark); font-size: 15px; }
+  .hero .art { position: absolute; right: 14px; bottom: 6px; font-size: 84px; line-height: 1; }
+  .products { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .p-img { background: linear-gradient(135deg, #fff1d6, #ffe0c2); }
+  .p-img.sea { background: linear-gradient(135deg, #dff1ff, #bfe3f7); } .p-img.green { background: linear-gradient(135deg, #e6f5d8, #cde8b5); }
+  .p-img.milk { background: linear-gradient(135deg, #fffdf2, #f1ead2); } .p-img.pink { background: linear-gradient(135deg, #ffe6ea, #ffc9d3); }
+  .shipping th { width: 34%; }
+  .sub-banner { display: grid; grid-template-columns: auto 1fr auto; gap: 12px; align-items: center; border: 2px solid var(--jp-red); background: var(--jp-cream); padding: 10px 12px; }
+  .sub-banner .art { font-size: 46px; }
+  .sub-banner h3 { margin: 0 0 2px; font-size: 18px; color: var(--jp-red-dark); }
+  .twocol { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 10px; }
+  .twocol > * { min-width: 0; }
+  @media (max-width: 720px) {
+    .hero { grid-template-columns: minmax(0, 1fr); } .hero__side { grid-template-columns: 1fr 1fr; }
+    .hero .art { font-size: 52px; } .hero .jp-banner { padding-right: 70px; } .products { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .sub-banner { grid-template-columns: auto 1fr; } .sub-banner .jp-btn { grid-column: 1 / -1; }
+    .twocol { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>
+</head>
+<body class="jp-root jp-theme-green" id="top">
+<div class="jp-page">
+  <div class="jp-topbar">
+    <span>北海道の産地直送・お取り寄せ ｜ 平日14時までのご注文は翌営業日発送</span>
+    <span class="jp-row"><a href="#">ログイン</a><a href="#">会員登録</a><a href="#">お気に入り</a><a href="#">ご利用ガイド</a><a href="#">お問い合わせ</a></span>
+  </div>
+  <div class="jp-shophead">
+    <a class="jp-logo" href="#top">🌾 北海道みのり商店</a>
+    <div class="jp-shophead__meta"><span class="jp-bracket">【5,500円以上で送料無料】</span><br>全国へ冷蔵・冷凍でお届けします</div>
+    <form class="jp-search" role="search" onsubmit="return false"><input aria-label="商品を検索" placeholder="商品名・キーワードで探す"><button type="submit">検索</button></form>
+    <a class="jp-btn jp-btn--s jp-btn--ghost" href="#">🛒 カート (0)</a>
+  </div>
+  <nav aria-label="メインメニュー"><ul class="jp-tabs">
+    <li><a href="#top" aria-current="page">TOP</a></li><li><a href="#">海の幸</a></li><li><a href="#">お肉・ハム</a></li><li><a href="#">野菜・お米</a></li><li><a href="#">乳製品・スイーツ</a></li><li><a href="#">ギフト</a></li><li><a href="#sub">定期便</a></li>
+  </ul></nav>
+  <div class="jp-crumb">TOP</div>
+
+  <div class="jp-wrap">
+    <div class="jp-layout">
+      <aside class="jp-side" aria-label="カテゴリ">
+        <h2 class="jp-side__h">カテゴリから探す</h2>
+        <ul class="jp-catlist">
+          <li><a href="#">🦀 海の幸（カニ・ホタテ）</a></li><li><a href="#">🥩 お肉・ハム</a></li><li><a href="#">🥔 野菜・じゃがいも</a></li>
+          <li><a href="#">🍚 お米・加工品</a></li><li><a href="#">🧀 チーズ・乳製品</a></li><li><a href="#">🍰 スイーツ</a></li><li><a href="#">🍛 スープカレー・惣菜</a></li><li><a href="#">🎁 ギフトセット</a></li>
+        </ul>
+        <h2 class="jp-side__h">ご利用ガイド</h2>
+        <ul class="jp-catlist"><li><a href="#shipping">送料・お届け日</a></li><li><a href="#">お支払い方法</a></li><li><a href="#">返品・交換について</a></li><li><a href="#">よくあるご質問</a></li></ul>
+        <div class="jp-box jp-box--dash jp-fine"><b class="jp-red">営業日のご案内</b><br>年末年始の休業：12/29(火)〜1/3(日)<br>休業中のご注文は1/4(月)から順次発送します。</div>
+      </aside>
+
+      <main class="jp-stack">
+        <section class="hero" aria-label="おすすめ特集">
+          <div>
+            <div class="jp-banner">
+              <div class="jp-banner__kicker">年末のごちそうフェア ｜ 12/10(木)〜12/20(日)</div>
+              <h2 class="jp-banner__title">冷凍スープカレー<br><em>4食セット</em></h2>
+              <div class="jp-banner__sub">北海道産野菜とチキンのスパイスカレー ｜ 5,500円以上で送料無料</div>
+              <span class="art" aria-hidden="true">🍛</span>
+            </div>
+            <div class="jp-slides" aria-label="特集の切り替え"><a href="#" aria-current="true">年末ごちそうフェア</a><a href="#">お歳暮ギフト</a><a href="#">定期便はじめました</a></div>
+          </div>
+          <div class="hero__side">
+            <a href="#sub"><b>定期便 初回 500円OFF</b><span class="jp-s">毎月・隔月から選べて、いつでも休止できます</span></a>
+            <a href="#shipping"><b>年内お届けの最終受付</b><span class="jp-s">12/20(日)23:59までのご注文</span></a>
+          </div>
+        </section>
+
+        <section aria-labelledby="news"><h2 class="jp-h jp-h--bar" id="news">お知らせ</h2>
+          <ul class="jp-news">
+            <li><time datetime="2026-12-08">2026.12.08</time><span class="jp-badge">重要</span><a href="#">年末年始の発送スケジュールについて</a></li>
+            <li><time datetime="2026-12-05">2026.12.05</time><span class="jp-badge jp-badge--outline">新商品</span><a href="#">「十勝産ミルクプリン 6個入り」を追加しました</a></li>
+            <li><time datetime="2026-11-28">2026.11.28</time><span class="jp-badge jp-badge--outline">お知らせ</span><a href="#">ホタテ貝柱の入荷が安定しました（在庫あり）</a></li>
+          </ul>
+        </section>
+
+        <section aria-labelledby="popular"><h2 class="jp-h" id="popular">売れ筋商品 <span class="jp-s" style="font-weight:400">（2026年11月・当店販売数順）</span></h2>
+          <div class="products" style="margin-top:6px">
+            <a class="jp-card" href="product.html"><div class="jp-card__img p-img"><span class="jp-card__rank"><span class="jp-rank jp-rank--1"><span class="jp-rank__n">1</span><span class="jp-rank__l">位</span></span></span>🍛</div>
+              <div class="jp-card__title"><span class="jp-bracket">【冷凍便】</span>北海道 野菜たっぷり スープカレー 4食セット</div><div class="jp-price jp-price--s"><span class="jp-price__now">3,480<small>円</small></span><span class="jp-price__tax">(税込)</span></div>
+              <span class="jp-row" style="gap:3px"><span class="jp-stars" style="--pct:92%" aria-hidden="true"></span><span class="jp-review__score">4.6</span><span class="jp-s">(214件)</span></span></a>
+            <a class="jp-card" href="#"><div class="jp-card__img p-img sea"><span class="jp-card__rank"><span class="jp-rank jp-rank--2"><span class="jp-rank__n">2</span><span class="jp-rank__l">位</span></span></span>🐚</div>
+              <div class="jp-card__title"><span class="jp-bracket">【冷凍便】</span>ほたて貝柱 干物セット 8枚入り</div><div class="jp-price jp-price--s"><span class="jp-price__now">4,200<small>円</small></span><span class="jp-price__tax">(税込)</span></div>
+              <span class="jp-row" style="gap:3px"><span class="jp-stars" style="--pct:92%" aria-hidden="true"></span><span class="jp-review__score">4.6</span><span class="jp-s">(128件)</span></span></a>
+            <a class="jp-card" href="#"><div class="jp-card__img p-img green"><span class="jp-card__rank"><span class="jp-rank jp-rank--3"><span class="jp-rank__n">3</span><span class="jp-rank__l">位</span></span></span>🥔</div>
+              <div class="jp-card__title"><span class="jp-bracket">【産地直送】</span>じゃがいも きたあかり 5kg</div><div class="jp-price jp-price--s"><span class="jp-price__now">2,480<small>円</small></span><span class="jp-price__tax">(税込)</span></div>
+              <span class="jp-row" style="gap:3px"><span class="jp-stars" style="--pct:88%" aria-hidden="true"></span><span class="jp-review__score">4.4</span><span class="jp-s">(96件)</span></span></a>
+            <a class="jp-card" href="#"><div class="jp-card__img p-img milk">🍮</div>
+              <div class="jp-card__title"><span class="jp-bracket">【新商品】</span>十勝産ミルクプリン 6個入り</div><div class="jp-price jp-price--s"><span class="jp-price__now">2,160<small>円</small></span><span class="jp-price__tax">(税込)</span></div>
+              <span class="jp-row" style="gap:3px"><span class="jp-stars" style="--pct:90%" aria-hidden="true"></span><span class="jp-review__score">4.5</span><span class="jp-s">(12件)</span></span></a>
+            <a class="jp-card" href="#"><div class="jp-card__img p-img pink">🥩</div>
+              <div class="jp-card__title"><span class="jp-bracket">【冷凍便】</span>十勝豚 ロース味噌漬け 5枚</div><div class="jp-price jp-price--s"><span class="jp-price__now">3,240<small>円</small></span><span class="jp-price__tax">(税込)</span></div>
+              <span class="jp-row" style="gap:3px"><span class="jp-stars" style="--pct:86%" aria-hidden="true"></span><span class="jp-review__score">4.3</span><span class="jp-s">(71件)</span></span></a>
+            <a class="jp-card" href="#"><div class="jp-card__img p-img milk">🧀</div>
+              <div class="jp-card__title"><span class="jp-bracket">【冷蔵便】</span>北海道チーズ 食べ比べ 4種</div><div class="jp-price jp-price--s"><span class="jp-price__now">3,780<small>円</small></span><span class="jp-price__tax">(税込)</span></div>
+              <span class="jp-row" style="gap:3px"><span class="jp-stars" style="--pct:90%" aria-hidden="true"></span><span class="jp-review__score">4.5</span><span class="jp-s">(58件)</span></span></a>
+            <a class="jp-card" href="#"><div class="jp-card__img p-img">🍚</div>
+              <div class="jp-card__title"><span class="jp-bracket">【新米】</span>ななつぼし 5kg（令和8年産）</div><div class="jp-price jp-price--s"><span class="jp-price__now">2,980<small>円</small></span><span class="jp-price__tax">(税込)</span></div>
+              <span class="jp-row" style="gap:3px"><span class="jp-stars" style="--pct:94%" aria-hidden="true"></span><span class="jp-review__score">4.7</span><span class="jp-s">(143件)</span></span></a>
+            <a class="jp-card" href="#"><div class="jp-card__img p-img sea">🦀</div>
+              <div class="jp-card__title"><span class="jp-bracket">【ギフト】</span>ずわいがに 脚肉ポーション 500g</div><div class="jp-price jp-price--s"><span class="jp-price__now">6,980<small>円</small></span><span class="jp-price__tax">(税込)</span></div>
+              <span class="jp-row" style="gap:3px"><span class="jp-stars" style="--pct:84%" aria-hidden="true"></span><span class="jp-review__score">4.2</span><span class="jp-s">(39件)</span></span></a>
+          </div>
+        </section>
+
+        <section class="sub-banner" id="sub" aria-label="定期便のご案内">
+          <span class="art" aria-hidden="true">📦</span>
+          <div><h3>みのりの定期便 ｜ 旬の味が、毎月届きます</h3><span class="jp-s">毎月・隔月から選べます。次回のお届け前日までならスキップ・休止OK。初回のみ500円OFF。</span></div>
+          <a class="jp-btn jp-btn--s" href="#">定期便を見る</a>
+        </section>
+
+        <section aria-labelledby="cat"><h2 class="jp-h jp-h--yellow" id="cat">カテゴリ</h2>
+          <div class="jp-tiles" style="margin-top:6px">
+            <a class="jp-tile" href="#"><span>🦀</span><span>海の幸</span></a><a class="jp-tile" href="#"><span>🥩</span><span>お肉・ハム</span></a><a class="jp-tile" href="#"><span>🥔</span><span>野菜</span></a><a class="jp-tile" href="#"><span>🍚</span><span>お米</span></a>
+            <a class="jp-tile" href="#"><span>🧀</span><span>乳製品</span></a><a class="jp-tile" href="#"><span>🍰</span><span>スイーツ</span></a><a class="jp-tile" href="#"><span>🍛</span><span>惣菜</span></a><a class="jp-tile" href="#"><span>🎁</span><span>ギフト</span></a>
+          </div>
+        </section>
+
+        <div class="twocol">
+          <section id="shipping" aria-labelledby="ship"><h2 class="jp-h jp-h--bar" id="ship">送料・お届けについて</h2>
+            <table class="jp-table shipping"><tbody>
+              <tr><th>送料</th><td>全国一律 880円（北海道 660円）<br><b class="jp-red">5,500円以上のご注文で送料無料</b></td></tr>
+              <tr><th>冷凍・冷蔵</th><td>クール便 +330円（商品ごとに表示）</td></tr>
+              <tr><th>発送日</th><td>平日14時までのご注文は翌営業日に発送</td></tr>
+              <tr><th>年内最終受付</th><td>12/20(日)23:59まで（地域により異なります）</td></tr>
+            </tbody></table>
+          </section>
+          <section aria-labelledby="rv"><h2 class="jp-h jp-h--bar" id="rv">最新のレビュー</h2>
+            <div class="jp-review"><div class="jp-review__head"><span class="jp-stars" style="--pct:100%" aria-hidden="true"></span><b class="jp-review__score">5.0</b><span>40代女性・札幌市</span></div><div class="jp-review__title">スパイスが本格的</div><p style="margin:0" class="jp-s">温めるだけで具だくさん。家族に好評でリピートしています。</p></div>
+            <div class="jp-review"><div class="jp-review__head"><span class="jp-stars" style="--pct:80%" aria-hidden="true"></span><b class="jp-review__score">4.0</b><span>30代男性・東京都</span></div><div class="jp-review__title">ホタテが大きい</div><p style="margin:0" class="jp-s">身が厚くて満足。到着は予定どおりでした。</p></div>
+            <p class="jp-s" style="margin:4px 0 0"><a href="#">レビューをもっと見る ›</a></p>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <footer class="jp-footer">
+    <div class="jp-footgrid">
+      <div><h3>ご利用ガイド</h3><ul><li><a href="#">ご注文の流れ</a></li><li><a href="#">お支払い方法</a></li><li><a href="#">送料について</a></li><li><a href="#">返品・交換</a></li></ul></div>
+      <div><h3>商品から探す</h3><ul><li><a href="#">海の幸</a></li><li><a href="#">お肉・ハム</a></li><li><a href="#">野菜・お米</a></li><li><a href="#">スイーツ</a></li></ul></div>
+      <div><h3>会社情報</h3><ul><li><a href="#">会社概要</a></li><li><a href="#">特定商取引法に基づく表記</a></li><li><a href="#">プライバシーポリシー</a></li><li><a href="#">採用情報</a></li></ul></div>
+      <div><h3>お問い合わせ</h3><ul><li>0120-000-000（架空）</li><li>平日 9:00〜17:00</li><li><a href="#">メールで問い合わせる</a></li></ul></div>
+    </div>
+    <p>※このページは「日本のECサイト風UI」のデモです。店名・商品・価格・レビューはすべて架空のサンプルです。</p>
+    <p><a href="gallery.html">← デモ一覧へ</a> ｜ © 北海道みのり商店（架空）</p>
+  </footer>
+</div>
+</body>
+</html>

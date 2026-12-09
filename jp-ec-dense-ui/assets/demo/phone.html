@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>【ネタ】キラメキフォン Ultra｜ミニマルなスマホ紹介ページ風 パロディ</title>
+<link rel="stylesheet" href="../jp-ec.css">
+<style>
+  body { background: #fff; }
+  .joke { background: #ffe600; color: #7a0000; text-align: center; font-size: 12px; font-weight: 700; padding: 4px 8px; }
+  .gnav { display: flex; justify-content: center; flex-wrap: wrap; gap: 4px 22px; padding: 10px; background: rgba(245,245,247,.92); border-bottom: 1px solid #ddd; font-size: 12px; }
+  .gnav a { color: #333; text-decoration: none; } .gnav b { color: #000; }
+  .sec { text-align: center; padding: 44px 14px 36px; }
+  .sec.dark { background: #000; color: #f5f5f7; } .sec.gray { background: #f5f5f7; }
+  .eyebrow { font-size: 17px; font-weight: 700; color: #e60012; }
+  .dark .eyebrow { color: #ffb000; }
+  .big { margin: 4px 0 0; font-size: clamp(40px, 9vw, 88px); line-height: 1.05; font-weight: 900; letter-spacing: -.03em; }
+  .lead { margin: 10px auto 0; max-width: 640px; font-size: clamp(15px, 2.4vw, 21px); line-height: 1.6; }
+  .links { margin-top: 12px; font-size: 17px; } .links a { margin: 0 10px; }
+  .dark a { color: #6cb6ff; }
+  .phone { position: relative; width: min(220px, 52vw); aspect-ratio: 9 / 19; margin: 28px auto 0; border-radius: 34px; padding: 8px;
+    background: linear-gradient(145deg, #3a3a40, #0c0c10); box-shadow: 0 30px 60px rgba(0,0,0,.35), inset 0 0 0 2px #555; }
+  .phone__screen { width: 100%; height: 100%; border-radius: 27px; background: linear-gradient(160deg, #ff9a3c 0%, #ff4d6d 45%, #6a4cff 100%); position: relative; overflow: hidden; }
+  .phone__screen::after { content: "☀️"; position: absolute; right: 18%; top: 22%; font-size: 52px; }
+  .phone__cam { position: absolute; left: 50%; top: 10px; width: 54px; height: 14px; margin-left: -27px; border-radius: 8px; background: #000; z-index: 2; }
+  .phone__back { position: absolute; right: -46px; top: 40px; width: 70px; height: 76px; border-radius: 18px; background: linear-gradient(145deg, #55555c, #1a1a20); box-shadow: 0 10px 20px rgba(0,0,0,.4); display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 8px; }
+  .phone__back i { border-radius: 50%; background: radial-gradient(circle at 35% 35%, #667, #000 70%); border: 2px solid #777; }
+  .swatch { display: inline-flex; gap: 8px; margin-top: 12px; align-items: center; justify-content: center; }
+  .swatch i { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1px #aaa; }
+  .shopbox { max-width: 860px; margin: 22px auto 0; text-align: left; display: grid; gap: 8px; }
+  .shopbox .jp-box { background: #fff; color: #333; }
+  .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; max-width: 980px; margin: 22px auto 0; text-align: left; }
+  .cols > div { background: #fff; border: 1px solid #ddd; border-radius: 14px; padding: 14px; }
+  .cols h3 { margin: 4px 0; font-size: 20px; } .cols .jp-price__now { font-size: 30px; }
+  .spec { max-width: 860px; margin: 18px auto 0; text-align: left; }
+  .spec .jp-table th { width: 30%; }
+  @media (max-width: 720px) { .cols { grid-template-columns: minmax(0, 1fr); } .phone__back { right: -30px; width: 56px; height: 62px; } .sec { padding: 32px 12px 26px; } }
+</style>
+</head>
+<body class="jp-root" id="top" style="background:#fff">
+<div class="joke">【ネタ / パロディ】ミニマルな製品紹介ページを日本のEC風に全部のせしたジョークページです。製品・価格・キャンペーンはすべて架空で、特定のメーカーとは無関係です。</div>
+<nav class="gnav" aria-label="メニュー"><b>キラメキ</b><a href="#">スマートフォン</a><a href="#">タブレット</a><a href="#">イヤホン</a><a href="#">アクセサリ</a><a href="#spec">仕様</a><a href="#buy">購入</a></nav>
+
+<section class="sec">
+  <div class="eyebrow">NEW ｜ <span class="jp-badge jp-badge--l">【予約受付中】</span> <span class="jp-badge jp-badge--l jp-badge--yellow">ポイント10倍</span></div>
+  <h1 class="big">キラメキフォン Ultra</h1>
+  <p class="lead">ひと目で、わかる。いちばん明るい画面、いちばん長持ちのバッテリー。</p>
+  <div class="links"><a href="#buy">購入する ›</a><a href="#spec">仕様を見る ›</a></div>
+  <div class="phone" role="img" aria-label="スマートフォンのイメージ（架空）"><div class="phone__screen"><span class="phone__cam"></span></div><div class="phone__back"><i></i><i></i><i></i><i></i></div></div>
+  <div class="swatch" aria-label="カラー"><i style="background:#2a2a2e"></i><i style="background:#e8d9c5"></i><i style="background:#ff8a7a"></i><i style="background:#8ab6ff"></i><span class="jp-s" style="margin-left:6px">全4色</span></div>
+  <div class="shopbox">
+    <div class="jp-box jp-box--double jp-center"><span class="jp-bubble">予約特典！</span>
+      <div class="jp-price" style="justify-content:center;margin-top:6px"><span class="jp-price__old"><s>158,000円</s></span><span class="jp-price__now">139,800<small>円</small></span><span class="jp-price__tax">(税込)</span><span class="jp-price__off">12%OFF</span></div>
+      <div class="jp-row" style="justify-content:center;margin-top:4px"><span class="jp-badge jp-badge--l">送料無料</span><span class="jp-badge jp-badge--l jp-badge--orange">24回払い 月々 5,825円</span><span class="jp-badge jp-badge--l jp-badge--yellow">下取り最大 50,000円</span><span class="jp-point">13,980ポイント獲得</span></div>
+      <div style="margin-top:6px"><span class="jp-countdown">予約特典の終了まで <span class="jp-countdown__box">05</span><span class="jp-countdown__unit">日</span><span class="jp-countdown__box">08</span>:<span class="jp-countdown__box">20</span>:<span class="jp-countdown__box">33</span></span></div></div>
+  </div>
+</section>
+
+<section class="sec dark">
+  <div class="eyebrow">カメラ</div>
+  <h2 class="big" style="font-size:clamp(34px,8vw,72px)">夜が、昼になる。</h2>
+  <p class="lead">暗い場所でも明るく、ブレにくい。<span class="jp-marker" style="color:#000">【暗所撮影 No.1級の画質】</span>（※ジョークです）</p>
+  <div class="jp-row" style="justify-content:center;margin-top:12px"><span class="jp-rank jp-rank--1"><span class="jp-rank__n">1</span><span class="jp-rank__l">位</span></span><span class="jp-rankline">🏆 カメラ部門 満足度1位（架空）</span><span class="jp-stars" style="--pct:96%" aria-hidden="true"></span><b style="color:#ffb000">4.8</b><span class="jp-s">(23,456件)</span></div>
+  <div class="links"><a href="#">カメラについて詳しく ›</a></div>
+</section>
+
+<section class="sec gray" id="buy">
+  <h2 class="big" style="font-size:clamp(32px,7vw,60px)">あなたに合う1台を。</h2>
+  <div class="cols">
+    <div><span class="jp-badge">【人気】</span><h3>キラメキフォン</h3><div class="jp-price"><span class="jp-price__old"><s>98,000円</s></span><span class="jp-price__now">89,800<small>円</small></span></div><ul class="jp-check jp-s"><li>6.1インチ ／ 128GB〜</li><li>バッテリー 約1日</li><li>送料無料・ポイント5倍</li></ul><a class="jp-btn jp-btn--block" href="#">購入する</a></div>
+    <div style="border:3px solid #e60012"><span class="jp-badge jp-badge--yellow">【いちばん人気】</span><h3>キラメキフォン Pro</h3><div class="jp-price"><span class="jp-price__old"><s>128,000円</s></span><span class="jp-price__now">114,800<small>円</small></span></div><ul class="jp-check jp-s"><li>6.3インチ ／ 256GB〜</li><li>バッテリー 約1.5日</li><li>送料無料・ポイント10倍</li></ul><a class="jp-btn jp-btn--red jp-btn--block" href="#">購入する</a></div>
+    <div><span class="jp-badge jp-badge--orange">【NEW】</span><h3>キラメキフォン Ultra</h3><div class="jp-price"><span class="jp-price__old"><s>158,000円</s></span><span class="jp-price__now">139,800<small>円</small></span></div><ul class="jp-check jp-s"><li>6.9インチ ／ 512GB〜</li><li>バッテリー 約2日</li><li>送料無料・ポイント10倍</li></ul><a class="jp-btn jp-btn--block" href="#">購入する</a></div>
+  </div>
+  <div class="spec" id="spec"><h3 class="jp-h">仕様（キラメキフォン Ultra）</h3>
+    <table class="jp-table"><tbody><tr><th>ディスプレイ</th><td>6.9インチ 有機EL ／ 最大 3,000ニト</td></tr><tr><th>ストレージ</th><td>512GB / 1TB</td></tr><tr><th>バッテリー</th><td>動画再生 最大 40時間（社内測定・架空）</td></tr><tr><th>カラー</th><td>ミッドナイト／サンド／コーラル／スカイ</td></tr><tr><th>お届け</th><td>12/20(日)までのご予約で、年内にお届け</td></tr></tbody></table></div>
+</section>
+
+<footer class="jp-footer">
+  <div class="jp-footgrid"><div><h3>購入</h3><ul><li><a href="#">店舗を探す</a></li><li><a href="#">下取りプログラム</a></li><li><a href="#">分割払い</a></li></ul></div><div><h3>サポート</h3><ul><li><a href="#">修理・保証</a></li><li><a href="#">ユーザーガイド</a></li><li><a href="#">お問い合わせ</a></li></ul></div><div><h3>会社情報</h3><ul><li><a href="#">プレスルーム</a></li><li><a href="#">プライバシー</a></li><li><a href="#">採用</a></li></ul></div></div>
+  <p>【ネタ】このページはジョークです。製品名・価格・数値・レビューはすべて架空で、実在のメーカー・製品とは関係ありません。</p>
+  <p><a href="gallery.html">← デモ一覧へ</a></p>
+</footer>
+</body>
+</html>

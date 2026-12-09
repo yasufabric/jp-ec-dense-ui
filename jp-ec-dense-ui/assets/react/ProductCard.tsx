@@ -5,7 +5,7 @@ import { RankingBadge } from "./RankingBadge";
 import { ReviewStars } from "./ReviewStars";
 
 /** Dense grid card: rank medal, image (or emoji fallback), 【bracket】-stuffed title, price, stars, labels. */
-export function ProductCard({ title, href = "#", image, alt = "", emoji = "🐕", shop, price, listPrice, points,
+export function ProductCard({ title, href = "#", image, alt = "", emoji = "🛍️", shop, price, listPrice, points,
   rank, score, reviews, labels = [], brackets = [] }: {
   title: string; href?: string; image?: string; alt?: string; emoji?: string; shop?: string; price: number; listPrice?: number;
   points?: number; rank?: number; score?: number; reviews?: number; labels?: string[]; brackets?: string[];

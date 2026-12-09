@@ -2,20 +2,20 @@
   "catalogId": "jp-ec-dense-ui/v1",
   "components": [
     { "id": "root", "component": "Stack", "children": ["head", "banner", "perks", "price", "cta", "rank", "specs", "more"] },
-    { "id": "head", "component": "ShopHeader", "name": "しばシューター.shop", "tagline": "ブラウザゲーム専門店",
-      "tabs": [{ "label": "TOP", "href": "#", "current": true }, { "label": "ランキング", "href": "#rank" }, { "label": "レビュー", "href": "#reviews" }],
-      "ticker": "【開店記念】全ステージ今だけ無料開放中！" },
-    { "id": "banner", "component": "SaleBanner", "kicker": "＼ 開店記念 ／ インストール不要", "title": "柴犬が撃つ、撃つ、**撃つ！**", "sub": "全ステージ完全無料", "burstText": "今だけ0円!" },
+    { "id": "head", "component": "ShopHeader", "name": "みのり商店", "tagline": "北海道の産直・お取り寄せ（架空のショップ）",
+      "tabs": [{ "label": "TOP", "href": "#", "current": true }, { "label": "人気商品", "href": "#popular" }, { "label": "レビュー", "href": "#reviews" }],
+      "ticker": "【年末受付中】12/20(日)23:59までのご注文は年内にお届け" },
+    { "id": "banner", "component": "SaleBanner", "kicker": "＼ 年末のごちそうフェア ／ 12/10〜12/20", "title": "冷凍スープカレー **4食セット**", "sub": "5,500円以上のご注文で送料無料", "burstText": "送料無料" },
     { "id": "perks", "component": "Row", "children": ["p1", "p2", "cd"] },
     { "id": "p1", "component": "Badge", "text": "送料無料", "large": true },
-    { "id": "p2", "component": "Badge", "text": "登録不要", "tone": "orange", "large": true },
-    { "id": "cd", "component": "Countdown", "until": "2026-12-31T23:59:59+09:00", "label": "セール終了まであと" },
-    { "id": "price", "component": "PriceBlock", "price": 0, "listPrice": 1980, "points": 100 },
-    { "id": "cta", "component": "Cta", "text": "▶ 今すぐ無料で遊ぶ", "href": "/play", "block": true },
-    { "id": "rank", "component": "RankingBadge", "rank": 1, "genre": "ブラウザゲーム週間", "line": true },
-    { "id": "specs", "component": "SpecTable", "rows": [{ "label": "対応端末", "value": "PC / スマホ" }, { "label": "プレイ時間", "value": "1ステージ約3分" }] },
+    { "id": "p2", "component": "Badge", "text": "冷凍便", "tone": "orange", "large": true },
+    { "id": "cd", "component": "Countdown", "until": "2026-12-20T23:59:59+09:00", "label": "受付終了まであと" },
+    { "id": "price", "component": "PriceBlock", "price": 3480, "points": 34 },
+    { "id": "cta", "component": "Cta", "text": "カートに入れる", "href": "/cart", "block": true },
+    { "id": "rank", "component": "RankingBadge", "rank": 1, "genre": "当店販売数（11月）", "line": true },
+    { "id": "specs", "component": "SpecTable", "rows": [{ "label": "内容量", "value": "スープカレー 300g × 4食" }, { "label": "保存方法", "value": "冷凍（-18℃以下）" }] },
     { "id": "more", "component": "Grid", "columns": 4, "children": ["c1", "c2"] },
-    { "id": "c1", "component": "ProductCard", "title": "ねこランナー 3Dで走る！", "brackets": ["無料"], "price": 0, "listPrice": 980, "rank": 2, "score": 4.4, "reviews": 412, "emoji": "🐈" },
-    { "id": "c2", "component": "ProductCard", "title": "しばパズル 脳トレ", "brackets": ["新着"], "price": 0, "listPrice": 700, "rank": 3, "score": 4.2, "reviews": 208, "emoji": "🧩" }
+    { "id": "c1", "component": "ProductCard", "title": "ほたて貝柱 干物セット", "brackets": ["冷凍便"], "price": 4200, "rank": 2, "score": 4.6, "reviews": 128, "emoji": "🐚" },
+    { "id": "c2", "component": "ProductCard", "title": "じゃがいも きたあかり 5kg", "brackets": ["産地直送"], "price": 2480, "rank": 3, "score": 4.4, "reviews": 96, "emoji": "🥔" }
   ]
 }

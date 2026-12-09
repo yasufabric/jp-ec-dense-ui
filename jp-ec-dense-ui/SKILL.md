@@ -1,6 +1,6 @@
 ---
 name: jp-ec-dense-ui
-description: Build UIs in the dense, loud "Japanese e-commerce portal" style (楽天っぽい / Yahoo!ショッピング-like shop pages): packed information, red/yellow/orange accents, 【bracket】 labels, starburst badges, struck-through prices with huge red sale price, countdowns, ranking medals, review stars, tab navigation, long vertical pages. Use when the user asks for a Japanese EC / 楽天風 / "cluttered Japanese shop" look, a parody or homage landing page (e.g. a game LP), or wants generative-UI output (Gemini, A2UI-style JSON) in this style. Ships a CSS design system, React components and a JSON component catalogue. Not for minimal or luxury designs.
+description: Build UIs in the dense, loud "Japanese e-commerce portal" style (楽天っぽい / Yahoo!ショッピング-like shop pages): packed information, red/yellow/orange accents, 【bracket】 labels, starburst badges, struck-through prices with huge red sale price, countdowns, ranking medals, review stars, tab navigation, long vertical pages. Use when the user asks for a Japanese EC / 楽天風 / "cluttered Japanese shop" look, a shop, campaign or SaaS landing page, or a parody/homage page, or wants generative-UI output (Gemini, A2UI-style JSON) in this style. Ships a CSS design system, React components and a JSON component catalogue. Not for minimal or luxury designs.
 ---
 
 # jp-ec-dense-ui — dense Japanese EC portal style
@@ -12,7 +12,7 @@ Style summary: **information density = trust**. Pages look like a shopping-stree
 |---|---|
 | `assets/jp-ec.css` | Framework-agnostic tokens (`--jp-*`) + component classes (`jp-*`). Only stylesheet needed. |
 | `assets/react/*.tsx` | `Badge, SaleBanner, PriceBlock, Countdown, RankingBadge, ReviewStars, ProductCard, ShopHeader` (+ `GenUiRenderer`). React 18+, no other deps. Import `assets/jp-ec.css` once. |
-| `assets/demo/index.html` | Full reference page (fake game shop "しばシューター"), plain HTML. **Copy its structure.** |
+| `assets/demo/*.html` | Reference pages, plain HTML. Practical: `shop-top`, `product`, `campaign`, `saas-lp`. Parody: `sale-event`, `stream`, `phone`. Start from `gallery.html`. **Copy their structure.** |
 | `references/generative-ui.md`, `components.schema.json`, `example-surface.json` | Generative-UI / A2UI-style usage. |
 | `references/research-notes.md` | Sources behind the rules. |
 
@@ -46,9 +46,10 @@ Red `#bf0000` / hot `#e60012`, yellow `#ffe600`, orange `#ff6a00`, pink panel `#
 | Buttons | `.jp-btn[--red/ghost/block/s]` | (CSS only) |
 | Boxes / headings | `.jp-box[--double/yellow/dash]`, `.jp-h[--bar/yellow]` | (CSS only) |
 
-## How to apply (e.g. a game landing page)
-Treat the game as the "product": title = `【無料】【登録不要】` + game name + long feature string; price block = "通常価格 ¥X → 0円"/"今だけ"; ranking line = real store rank or omit; stars = real rating; "送料無料" can become `ダウンロード不要`; features as numbered `POINT 1/2/3` rows; comparison table vs. other games; sticky "今すぐプレイ" bar on mobile. Start from `assets/demo/index.html`: copy, swap text/images, keep structure. For itch.io-style pages that only allow inline CSS, inline `jp-ec.css`.
-Workflow: (1) write the page from the demo, (2) screenshot at 1280px and 390px width (Playwright/Chromium), (3) check no horizontal scroll (`document.documentElement.scrollWidth <= innerWidth`), nothing overlapping, text readable, then iterate.
+## How to apply
+Pick the demo closest to your page and copy its structure: shop top → `shop-top.html`, single product → `product.html`, limited-time campaign → `campaign.html`, B2B/SaaS landing page → `saas-lp.html`. Practical pages use the style *calmly*: real deadlines, real prices (no fake struck-through prices), few animated elements, token overrides for brand colour (`.jp-theme-blue`, `.jp-theme-green`). The parody pages (`sale-event.html`, `stream.html`, `phone.html`) turn everything up and are labelled as jokes.
+Mapping a non-shop page: the "product" is your offer; title = `【無料トライアル】【導入実績あり】` + name + long feature string; price block = your real plan price; ranking/stars = real data or omit; numbered `POINT 1/2/3` rows for features; comparison table vs. the status quo; sticky CTA bar on mobile. For hosts that only allow inline CSS, inline `jp-ec.css`.
+Workflow: (1) write the page from a demo, (2) screenshot at 1280px and 390px width (Playwright/Chromium), (3) check no horizontal scroll (`document.documentElement.scrollWidth <= innerWidth`), nothing overlapping, text readable, then iterate.
 
 ## Do
 - Use real data for rank, review counts, deadlines. For parody/demo pages state that visibly (small banner) and use sample data.
