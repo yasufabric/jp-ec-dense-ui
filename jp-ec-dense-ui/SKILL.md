@@ -1,6 +1,6 @@
 ---
 name: jp-ec-dense-ui
-description: Build UIs in the dense, loud "Japanese e-commerce portal" style (楽天っぽい / Yahoo!ショッピング-like shop pages): packed information, red/yellow/orange accents, 【bracket】 labels, starburst badges, struck-through prices with huge red sale price, countdowns, ranking medals, review stars, tab navigation, long vertical pages. Use when the user asks for a Japanese EC / 楽天風 / "cluttered Japanese shop" look, a shop, campaign or SaaS landing page, or a parody/homage page, or wants generative-UI output (Gemini, A2UI-style JSON) in this style. Ships a CSS design system, React components and a JSON component catalogue. Not for minimal or luxury designs.
+description: Build UIs in the dense, loud "Japanese e-commerce portal" style (楽天っぽい / Yahoo!ショッピング-like shop pages): packed information, red/yellow/orange accents, 【bracket】 labels, starburst badges, struck-through prices with huge red sale price, countdowns, ranking medals, review stars, tab navigation, long vertical pages. Use when the user asks for a Japanese EC / 楽天風 / "cluttered Japanese shop" look — for Japanese or English copy — for a shop, product, listing, campaign or SaaS/tool landing page, for "a normal Western site redone in Japanese-EC style", for a parody, or for generative-UI output (Gemini, A2UI-style JSON) in this style. Ships a CSS design system, React components and a JSON component catalogue. Not for minimal or luxury designs.
 ---
 
 # jp-ec-dense-ui — dense Japanese EC portal style
@@ -12,7 +12,7 @@ Style summary: **information density = trust**. Pages look like a shopping-stree
 |---|---|
 | `assets/jp-ec.css` | Framework-agnostic tokens (`--jp-*`) + component classes (`jp-*`). Only stylesheet needed. |
 | `assets/react/*.tsx` | `Badge, SaleBanner, PriceBlock, Countdown, RankingBadge, ReviewStars, ProductCard, ShopHeader` (+ `GenUiRenderer`). React 18+, no other deps. Import `assets/jp-ec.css` once. |
-| `assets/demo/*.html` | Reference pages, plain HTML. Practical: `shop-top`, `product`, `campaign`, `saas-lp`. Parody: `sale-event`, `stream`, `phone`. Start from `gallery.html`. **Copy their structure.** |
+| `assets/demo/*.html`, `img/` | Showcase pages generated *with this skill* from one-line prompts (see README / `gallery.html`). Plain HTML + `jp-ec.css`; photos in `img/` (credits: `references/image-credits.md`). Use them as examples, not templates. |
 | `references/generative-ui.md`, `components.schema.json`, `example-surface.json` | Generative-UI / A2UI-style usage. |
 | `references/research-notes.md` | Sources behind the rules. |
 
@@ -46,10 +46,23 @@ Red `#bf0000` / hot `#e60012`, yellow `#ffe600`, orange `#ff6a00`, pink panel `#
 | Buttons | `.jp-btn[--red/ghost/block/s]` | (CSS only) |
 | Boxes / headings | `.jp-box[--double/yellow/dash]`, `.jp-h[--bar/yellow]` | (CSS only) |
 
-## How to apply
-Pick the demo closest to your page and copy its structure: shop top → `shop-top.html`, single product → `product.html`, limited-time campaign → `campaign.html`, B2B/SaaS landing page → `saas-lp.html`. Practical pages use the style *calmly*: real deadlines, real prices (no fake struck-through prices), few animated elements, token overrides for brand colour (`.jp-theme-blue`, `.jp-theme-green`). The parody pages (`sale-event.html`, `stream.html`, `phone.html`) turn everything up and are labelled as jokes.
-Mapping a non-shop page: the "product" is your offer; title = `【無料トライアル】【導入実績あり】` + name + long feature string; price block = your real plan price; ranking/stars = real data or omit; numbered `POINT 1/2/3` rows for features; comparison table vs. the status quo; sticky CTA bar on mobile. For hosts that only allow inline CSS, inline `jp-ec.css`.
-Workflow: (1) write the page from a demo, (2) screenshot at 1280px and 390px width (Playwright/Chromium), (3) check no horizontal scroll (`document.documentElement.scrollWidth <= innerWidth`), nothing overlapping, text readable, then iterate.
+## Language and tone
+- **Japanese copy**: `lang="ja"`, bracket labels like `【送料無料】`, `今だけ！`.
+- **English copy** (transplanting the style onto a Western-style site): `<html lang="en">` on a `.jp-root` (switches to the Latin-first font stack), real English sentences, and keep the *visual* devices: 【FREE SHIPPING】-style brackets around English words, ★ ratings with counts, `¥`/`$` prices with struck-through list price, medals, banners, coupons. A few Japanese accents (【】, 送料無料 as a tiny secondary label, 位) are fine when they are part of the look; the copy must still read as natural English. React components take `lang="en"`.
+- **Brand colour**: override tokens (`.jp-theme-blue`, `.jp-theme-green`, or your own `--jp-red*`, `--jp-banner-top`, `--jp-cta-*`). Keep ≤3 accent hues.
+
+## Photos
+Use real photos for products/places (`<div class="jp-ph jp-ph--3x2"><img src="…" alt="…"></div>`; cards use `.jp-card__img img`). Free-licensed only (Pexels/Unsplash), self-hosted (no hotlinking), ≤ ~200 KB each, no recognisable faces or real brand products, and list sources in `references/image-credits.md`. Emoji/CSS art is OK only as a fallback.
+
+## How to apply (page recipes)
+Write the whole page from these recipes plus the component table; don't copy a showcase page wholesale.
+- **Shop home**: topbar → logo + search + cart → red tab nav → ticker (one real notice) → [category sidebar | hero banner + banner tabs] → news list → "best sellers" grid (rank medals only if labelled with the real basis) → subscription/feature banner → shipping table + latest reviews → big link footer.
+- **Product / listing page**: breadcrumb → [photo gallery | title with 【brackets】, rank line, stars+count, price block, options, 3 stacked CTAs, coupon] → bullet features → spec table + shipping/payment tables → FAQ (`.jp-faq`) → reviews → related grid; sticky buy bar on mobile.
+- **Campaign page**: ticker → event banner (`.jp-banner`) → real countdown + dates → coupon cards with terms (`.jp-couponcard`) → product grid → steps (`.jp-steps`) → FAQ.
+- **SaaS / tool landing page**: header + CTA → hero (badges, one-line promise, check list, product mock) → logos/numbers → feature cards → steps → testimonials (`.jp-quote`) → pricing (`.jp-plans`, struck-through yearly price only if true) → comparison table vs status quo → FAQ → final banner; sticky CTA on mobile.
+- **Parody / "Western site in JP-EC style"**: keep the original archetype's *layout* (e.g. minimal brand page, product launch) but fill every gap with labels, rank medals, coupons, countdowns, point badges and a "ネタ / parody" notice at the top. Everything fictional; no real brands.
+Non-shop pages: the "product" is your offer; real price/plan, real data or omit; numbered `POINT 1/2/3` rows for features; sticky CTA on mobile. For inline-CSS-only hosts, inline `jp-ec.css`.
+Workflow: (1) write the page, (2) screenshot at 1280px and 390px (Playwright/Chromium), (3) check `document.documentElement.scrollWidth <= innerWidth`, nothing overlapping, text readable, (4) fix real bugs only, then done.
 
 ## Do
 - Use real data for rank, review counts, deadlines. For parody/demo pages state that visibly (small banner) and use sample data.
@@ -69,7 +82,7 @@ Workflow: (1) write the page from a demo, (2) screenshot at 1280px and 390px wid
 - Countdown uses `role="timer"` (not live-announced); show the deadline date in plain text too.
 - Tap targets ≥ 44px (`.jp-btn` is), visible `:focus-visible` outline is provided.
 - Stars: don't rely on ★ glyph alone — numeric score and count are in text.
-- `lang="ja"`; avoid text baked into images without equivalent HTML text.
+- Set `lang` to the page language (`ja` or `en`); avoid text baked into images without equivalent HTML text.
 
 ## Generative UI (Gemini / A2UI-style pipelines)
 - **Free-form HTML**: paste the system-prompt snippet from `references/generative-ui.md` into your Gemini / LLM call and serve `jp-ec.css` next to the output.

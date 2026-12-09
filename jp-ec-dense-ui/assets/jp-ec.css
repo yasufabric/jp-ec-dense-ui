@@ -23,6 +23,7 @@
   --jp-bronze: #b0652a;
   --jp-star: #ff9a00;
   /* type */
+  --jp-font-en: "Helvetica Neue", Arial, "Liberation Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", "Noto Sans JP", "Noto Sans CJK JP", system-ui, sans-serif;
   --jp-font: "Hiragino Kaku Gothic ProN", "Hiragino Sans", "Yu Gothic UI", "Meiryo",
     "Noto Sans JP", "Noto Sans CJK JP", system-ui, sans-serif;
   --jp-fs-xs: 12px;           /* floor: never go below 12px */
@@ -39,6 +40,8 @@
 
 .jp-root { font-family: var(--jp-font); font-size: var(--jp-fs-s); line-height: 1.5; color: var(--jp-text);
   background: var(--jp-bg); -webkit-text-size-adjust: 100%; margin: 0; }
+.jp-root:lang(en) { font-family: var(--jp-font-en); }
+.jp-root:lang(en) .jp-banner__title, .jp-root:lang(en) .jp-price__now { letter-spacing: -0.02em; }
 .jp-root *, .jp-root *::before, .jp-root *::after { box-sizing: border-box; }
 .jp-root a { color: var(--jp-link); }
 .jp-root img { max-width: 100%; height: auto; }
@@ -150,6 +153,7 @@
 .jp-price__now small { font-size: 55%; letter-spacing: 0; margin-left: 2px; }
 .jp-price__tax { font-size: var(--jp-fs-xs); color: var(--jp-sub); }
 .jp-price__off { background: var(--jp-red-hot); color: #fff; font-weight: 900; font-size: var(--jp-fs-m); padding: 1px 7px; border-radius: 2px; }
+.jp-price__now small:first-child { margin: 0 2px 0 0; }
 .jp-price--s .jp-price__now { font-size: 20px; }
 .jp-point { display: inline-block; color: var(--jp-red-hot); font-weight: 700; font-size: var(--jp-fs-xs); }
 .jp-point::before { content: "P"; display: inline-block; width: 1.3em; height: 1.3em; line-height: 1.3em; text-align: center; border-radius: 50%; background: var(--jp-orange); color: #fff; font-size: 11px; margin-right: 3px; }
@@ -284,6 +288,11 @@
 .jp-opt { display: flex; gap: 8px; align-items: flex-start; border: 1px solid var(--jp-line); padding: 6px 8px; background: #fff; }
 .jp-opt:has(input:checked) { border-color: var(--jp-red-hot); background: var(--jp-pink); }
 .jp-fine { font-size: var(--jp-fs-xs); color: var(--jp-sub); line-height: 1.6; }
+/* photos: real <img> in a fixed-ratio box (set --r per element or use modifiers) */
+.jp-ph { position: relative; overflow: hidden; background: #ddd; aspect-ratio: var(--r, 4 / 3); }
+.jp-ph img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.jp-ph--1x1 { --r: 1 / 1; } .jp-ph--3x2 { --r: 3 / 2; } .jp-ph--16x9 { --r: 16 / 9; } .jp-ph--4x5 { --r: 4 / 5; }
+.jp-ph > .jp-card__rank, .jp-ph > .jp-badge, .jp-ph > .jp-burst { position: absolute; z-index: 1; }
 /* brand themes: override tokens only */
 .jp-theme-blue { --jp-red: #0b4fb3; --jp-red-hot: #0f5fd6; --jp-red-dark: #073a85; --jp-banner-top: #2f86ff; --jp-pink: #eef4ff; --jp-cream: #f4f8ff;
   --jp-yellow-soft: #fff7b8; --jp-orange: #ff7a00; }

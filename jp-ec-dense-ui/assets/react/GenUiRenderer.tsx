@@ -8,6 +8,7 @@ import { RankingBadge } from "./RankingBadge";
 import { ReviewStars } from "./ReviewStars";
 import { SaleBanner } from "./SaleBanner";
 import { ShopHeader } from "./ShopHeader";
+import type { Lang } from "./i18n";
 
 /** Minimal renderer for the flat component list in references/components.schema.json.
  *  Unknown component names render nothing (allow-list = the safety property of declarative generative UI).
@@ -16,7 +17,7 @@ type Node = { id: string; component: string; children?: string[]; [k: string]: a
 
 const hl = (s: string): ReactNode[] => s.split("**").map((p, i) => (i % 2 ? <em key={i}>{p}</em> : p));
 
-export function GenUiRenderer({ components }: { components: Node[] }) {
+export function GenUiRenderer({ components, lang = "ja" }: { components: Node[]; lang?: Lang }) {
   const byId = new Map(components.map((c) => [c.id, c]));
   const render = (id: string, depth = 0): ReactNode => {
     const n = byId.get(id);
@@ -25,12 +26,12 @@ export function GenUiRenderer({ components }: { components: Node[] }) {
     switch (n.component) {
       case "Badge": return <Badge tone={n.tone} large={n.large} bracket={n.bracket}>{n.text}</Badge>;
       case "SaleBanner": return <SaleBanner kicker={n.kicker} title={hl(String(n.title))} sub={n.sub} variant={n.variant} burst={n.burstText} />;
-      case "PriceBlock": return <PriceBlock price={n.price} listPrice={n.listPrice} taxIncluded={n.taxIncluded} points={n.points} small={n.small} />;
-      case "Countdown": return <Countdown until={n.until} label={n.label} />;
-      case "RankingBadge": return <RankingBadge rank={n.rank} genre={n.genre} line={n.line} />;
-      case "ReviewStars": return <ReviewStars score={n.score} count={n.count} href={n.href} />;
-      case "ProductCard": return <ProductCard {...(n as any)} />;
-      case "ShopHeader": return <ShopHeader name={n.name} tagline={n.tagline} tabs={n.tabs} utilityLinks={n.utilityLinks} ticker={n.ticker} />;
+      case "PriceBlock": return <PriceBlock price={n.price} listPrice={n.listPrice} taxIncluded={n.taxIncluded} points={n.points} small={n.small} lang={lang} />;
+      case "Countdown": return <Countdown until={n.until} label={n.label} lang={lang} />;
+      case "RankingBadge": return <RankingBadge rank={n.rank} genre={n.genre} line={n.line} lang={lang} />;
+      case "ReviewStars": return <ReviewStars score={n.score} count={n.count} href={n.href} lang={lang} />;
+      case "ProductCard": return <ProductCard {...(n as any)} lang={lang} />;
+      case "ShopHeader": return <ShopHeader name={n.name} tagline={n.tagline} tabs={n.tabs} utilityLinks={n.utilityLinks} ticker={n.ticker} lang={lang} />;
       case "Section": return (<section><h2 className={cx("jp-h", n.style === "bar" && "jp-h--bar", n.style === "yellow" && "jp-h--yellow")}>{n.heading}</h2>{kids}</section>);
       case "Grid": return <div className={cx("jp-grid", n.columns && `jp-grid--${n.columns}`)}>{kids}</div>;
       case "Row": return <div className="jp-row">{kids}</div>;
@@ -41,5 +42,5 @@ export function GenUiRenderer({ components }: { components: Node[] }) {
       default: return null;
     }
   };
-  return <div className="jp-root"><div className="jp-page">{render("root")}</div></div>;
+  return <div className="jp-root" lang={lang}><div className="jp-page">{render("root")}</div></div>;
 }

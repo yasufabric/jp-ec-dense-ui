@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en" class="jp-root">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Larkspur Cabin on Lake Aurel — sleeps 4 · Hollow &amp; Pine Stays (demo)</title>
+<link rel="stylesheet" href="../jp-ec.css">
+<link rel="stylesheet" href="demo.css">
+<style>
+  .pine { --jp-red: #0d5b5e; --jp-red-hot: #d8452a; --jp-red-dark: #07383b; --jp-banner-top: #1c8a8e; --jp-pink: #eef7f6; --jp-cream: #f6fbfa;
+    --jp-yellow: #ffd54a; --jp-yellow-soft: #fff4c4; --jp-orange: #e8602c; --jp-link: #0b5a7a; }
+  .pine .jp-h:not(.jp-h--bar) { background: linear-gradient(var(--jp-banner-top), var(--jp-red)); }
+  .pine .jp-logo { font-size: 21px; }
+  h1.title { margin: 4px 0 2px; font-size: clamp(22px, 3.4vw, 30px); line-height: 1.2; letter-spacing: -.025em; }
+  .meta { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; font-size: 13px; color: var(--jp-sub); }
+  .gallery { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 1fr 1fr; gap: 4px; height: 360px; margin-top: 6px; position: relative; }
+  .gallery > * { min-width: 0; min-height: 0; overflow: hidden; background: #ccd; }
+  .gallery img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .gallery > :first-child { grid-row: 1 / 3; }
+  .gallery .more { position: absolute; right: 8px; bottom: 8px; }
+  .page2 { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 16px; align-items: start; margin-top: 10px; }
+  .page2 > * { min-width: 0; }
+  .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; text-align: center; }
+  .facts div { border: 1px solid var(--jp-line); background: var(--jp-cream); padding: 8px 2px; font-size: 12px; color: var(--jp-sub); }
+  .facts b { display: block; font-size: 20px; color: var(--jp-red-dark); letter-spacing: -.02em; }
+  .host { display: flex; gap: 10px; align-items: center; padding: 8px; border: 1px solid var(--jp-line); }
+  .host i { width: 42px; height: 42px; border-radius: 50%; background: var(--jp-red); color: #fff; font: 800 15px/42px var(--jp-font-en); text-align: center; font-style: normal; flex: none; }
+  .amen { columns: 2; column-gap: 20px; }
+  .amen li { break-inside: avoid; }
+  .rooms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .rooms figure { margin: 0; border: 1px solid var(--jp-line); background: #fff; }
+  .rooms img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .rooms figcaption { padding: 4px 6px; font-size: 12px; } .rooms b { display: block; font-size: 13px; color: var(--jp-red-dark); }
+  .bars { display: grid; gap: 4px 18px; grid-template-columns: repeat(2, minmax(0, 1fr)); font-size: 12px; }
+  .bars div { display: grid; grid-template-columns: 82px 1fr 28px; gap: 6px; align-items: center; }
+  .bars i { display: block; height: 5px; background: #ddd; position: relative; } .bars i::after { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--v); background: var(--jp-red); }
+  .book { position: sticky; top: 8px; border: 2px solid var(--jp-red); background: #fff; padding: 10px; display: grid; gap: 8px; }
+  .book .jp-price__now { font-size: 30px; }
+  .dates { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid #999; border-radius: 4px; overflow: hidden; }
+  .dates label { padding: 5px 8px; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; color: #555; }
+  .dates label + label { border-left: 1px solid #999; } .dates label:nth-child(n+3) { border-top: 1px solid #999; grid-column: 1 / -1; border-left: 0; }
+  .dates span { display: block; font-size: 14px; letter-spacing: 0; text-transform: none; color: #111; font-weight: 600; margin-top: 1px; }
+  .sum { font-size: 13px; width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; } .sum td { padding: 3px 0; } .sum td:last-child { text-align: right; }
+  .sum tr.t td { border-top: 1px solid var(--jp-line); padding-top: 6px; font-weight: 800; font-size: 15px; }
+  .map { aspect-ratio: 16 / 6; border: 1px solid var(--jp-line); background: #dbe9e4; position: relative; overflow: hidden; }
+  .map svg { width: 100%; height: 100%; display: block; }
+  .sim { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
+  .sim .jp-card__img { aspect-ratio: 4 / 3; } .sim .jp-card__title { font-size: 13px; color: var(--jp-text); }
+  .mobilebar { display: none; }
+  @media (max-width: 720px) {
+    .gallery { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 200px 90px; height: auto; }
+    .gallery > :first-child { grid-column: 1 / -1; grid-row: 1; } .gallery > :nth-child(n+4) { display: none; }
+    .page2 { grid-template-columns: minmax(0, 1fr); } .book { position: static; }
+    .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .amen { columns: 1; } .rooms { grid-template-columns: minmax(0, 1fr); } .bars { grid-template-columns: minmax(0, 1fr); }
+    .sim { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .mobilebar { position: sticky; bottom: 0; z-index: 10; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 10px; background: #fff; border-top: 2px solid var(--jp-red); }
+    .mobilebar .jp-price__now { font-size: 22px; } .mobilebar .jp-btn { font-size: 15px; padding: 6px 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="pb"><div class="pb__in"><b>PROMPT</b><q>Build a vacation-rental listing page for a lakeside cabin using the jp-ec-dense-ui skill.</q><span class="pb__sp"></span><small>Generated by an agent with <code>SKILL.md</code> · fictional listing, sample data · <a href="gallery.html">← all samples</a></small></div></div>
+
+<div class="jp-page pine">
+  <div class="jp-topbar"><span>【FREE CANCELLATION】 on most stays · Hosts verified by our team</span><span><a href="#">List your place</a> · <a href="#">Trips</a> · <a href="#">Sign in</a></span></div>
+  <header class="jp-shophead">
+    <a class="jp-logo" href="#">Hollow &amp; Pine</a>
+    <div class="jp-shophead__meta">Cabins, lofts and lake houses</div>
+    <form class="jp-search" role="search" onsubmit="return false"><input type="search" placeholder="Where to? Lake, region, cabin name" aria-label="Search stays"><button type="submit">Search</button></form>
+  </header>
+  <nav aria-label="Main"><ul class="jp-tabs"><li><a href="#" aria-current="page">Lakeside</a></li><li><a href="#">Mountain</a></li><li><a href="#">Forest</a></li><li><a href="#">Pet-friendly</a></li><li><a href="#">Long stays</a></li><li><a href="#">Gift cards</a></li></ul></nav>
+  <div class="jp-crumb">Home › Lakeside › Lake Aurel › <b>Larkspur Cabin</b></div>
+
+  <main class="jp-wrap" id="main">
+    <div class="jp-row"><span class="jp-badge jp-badge--l">【GUEST FAVORITE】</span><span class="jp-badge jp-badge--yellow jp-badge--l">Lakefront</span><span class="jp-badge jp-badge--outline jp-badge--l">Pets welcome</span><span class="jp-badge jp-badge--outline jp-badge--l">Free cancellation</span></div>
+    <h1 class="title">【LAKEFRONT】 Larkspur Cabin — wood stove, private dock &amp; mountain views</h1>
+    <div class="meta"><span class="jp-rankline">Top-rated in Lake Aurel (sample)</span><span><span class="jp-stars" style="--pct:98%" role="img" aria-label="4.9 out of 5"></span> <b class="jp-review__score">4.92</b> <a class="jp-review__count" href="#reviews">(128 reviews)</a></span><span>Entire cabin · Lake Aurel, Northern Hills</span></div>
+
+    <div class="gallery" aria-label="Photos">
+      <img src="img/stay-lake-cabin.jpg" alt="Wooden cabin on a lake with mountains behind">
+      <img src="img/stay-living.jpg" alt="Cabin living room with timber walls" loading="lazy">
+      <img src="img/stay-lake-forest.jpg" alt="Lakeside view with cabin and forest" loading="lazy">
+      <img src="img/stay-bedroom.jpg" alt="Bedroom with large windows" loading="lazy">
+      <img src="img/stay-bed-window.jpg" alt="Bed with pillows and blankets by the window" loading="lazy">
+      <a class="jp-btn jp-btn--ghost jp-btn--s more" href="#" style="background:#fff">Show all 24 photos</a>
+    </div>
+
+    <div class="page2">
+      <div class="jp-stack">
+        <section>
+          <h2 class="jp-h jp-h--bar">At a glance</h2>
+          <div class="facts" style="margin-top:6px"><div><b>4</b>guests</div><div><b>2</b>bedrooms</div><div><b>3</b>beds</div><div><b>1.5</b>baths</div></div>
+          <div class="host" style="margin-top:6px"><i>MR</i><div><b>Hosted by Mara &amp; Ruben</b><div class="jp-fine">Hosting since 2019 · Replies within an hour · Verified</div></div></div>
+        </section>
+        <section>
+          <h2 class="jp-h jp-h--bar">About this cabin</h2>
+          <p style="margin:6px 0 0;line-height:1.7">A quiet timber cabin fifteen steps from the water. Morning coffee on the deck, an afternoon paddle from the private dock, an evening by the wood stove. The nearest neighbour is a short walk through the trees; the village shop is ten minutes by car.</p>
+          <ul class="jp-check" style="margin-top:6px;line-height:1.6"><li>Wood stove with a starter bundle of firewood included</li><li>Private dock with two kayaks and life jackets</li><li>Fibre Wi-Fi, a proper desk and a window to look out of</li><li>Well-behaved dogs welcome (one dog, $25 per stay)</li></ul>
+        </section>
+        <section>
+          <h2 class="jp-h jp-h--bar">Where you'll sleep</h2>
+          <div class="rooms" style="margin-top:6px">
+            <figure><img src="img/stay-bedroom.jpg" alt="Bedroom 1" loading="lazy"><figcaption><b>Bedroom 1</b>1 queen bed · lake view</figcaption></figure>
+            <figure><img src="img/stay-bed-window.jpg" alt="Bedroom 2" loading="lazy" style="object-position:50% 70%"><figcaption><b>Bedroom 2</b>1 double bed · garden view</figcaption></figure>
+            <figure><img src="img/stay-living.jpg" alt="Living room" loading="lazy"><figcaption><b>Living room</b>1 sofa bed · wood stove</figcaption></figure>
+          </div>
+        </section>
+        <section>
+          <h2 class="jp-h jp-h--bar">What this place offers</h2>
+          <ul class="jp-check amen" style="margin-top:6px;line-height:1.7"><li>Lake and mountain view</li><li>Private dock &amp; kayaks</li><li>Wood stove &amp; central heating</li><li>Full kitchen, coffee maker</li><li>Fibre Wi-Fi · dedicated desk</li><li>Free parking · 2 cars</li><li>Washer &amp; dryer</li><li>Outdoor fire pit &amp; deck</li><li>Pets allowed</li><li>Smoke &amp; CO alarms</li></ul>
+        </section>
+        <section>
+          <h2 class="jp-h jp-h--bar">Where you'll be</h2>
+          <div class="map" role="img" aria-label="Stylised map: Lake Aurel with an approximate location marker" style="margin-top:6px"><svg viewBox="0 0 640 280" preserveAspectRatio="xMidYMid slice"><rect width="640" height="280" fill="#e4eee6"/><path d="M0 190 C90 150 130 210 230 170 C330 130 360 60 470 80 C560 96 600 60 640 40 L640 280 L0 280Z" fill="#a9cfe0"/><path d="M0 60 C80 30 150 80 240 40 L240 0 L0 0Z" fill="#cfe2cc"/><path d="M300 0 C310 70 380 110 640 150" stroke="#fff" stroke-width="6" fill="none"/><path d="M60 280 C110 200 200 140 330 120" stroke="#fff" stroke-width="4" fill="none"/><circle cx="352" cy="118" r="34" fill="#ffffff" opacity=".55" stroke="#d8452a" stroke-width="2"/><circle cx="352" cy="118" r="9" fill="#d8452a" stroke="#fff" stroke-width="3"/></svg></div>
+          <p class="jp-fine" style="margin:4px 0 0">Approximate location (shaded area). The exact address is sent after you book. 10 min to Aurel village · 25 min to the Ridge Trail car park.</p>
+        </section>
+        <section id="reviews">
+          <h2 class="jp-h jp-h--bar">Reviews · <span class="jp-red">4.92</span> <span class="jp-s" style="font-weight:400">(128 reviews, sample data)</span></h2>
+          <div class="bars" style="margin:8px 0"><div>Cleanliness<i style="--v:98%"></i><b>4.9</b></div><div>Accuracy<i style="--v:96%"></i><b>4.8</b></div><div>Check-in<i style="--v:100%"></i><b>5.0</b></div><div>Communication<i style="--v:100%"></i><b>5.0</b></div><div>Location<i style="--v:96%"></i><b>4.8</b></div><div>Value<i style="--v:92%"></i><b>4.6</b></div></div>
+          <div class="jp-review"><div class="jp-review__head"><span class="jp-stars" style="--pct:100%" role="img" aria-label="5 out of 5"></span><span class="jp-review__title">Quiet, clean, exactly as pictured</span><span>Nov 2026 · Stayed 4 nights</span></div><div>Woke up to mist on the lake every morning. The stove heats the whole cabin in twenty minutes. — Priya</div></div>
+          <div class="jp-review"><div class="jp-review__head"><span class="jp-stars" style="--pct:80%" role="img" aria-label="4 out of 5"></span><span class="jp-review__title">Lovely, but bring boots</span><span>Oct 2026 · Stayed 3 nights</span></div><div>The path to the dock is muddy after rain. Everything else was perfect; the kayaks were a highlight. — Tomás</div></div>
+          <div class="jp-review"><div class="jp-review__head"><span class="jp-stars" style="--pct:100%" role="img" aria-label="5 out of 5"></span><span class="jp-review__title">Great with a dog</span><span>Sep 2026 · Stayed 6 nights</span></div><div>Fenced-ish deck and lots of walks. Mara left a map of dog-friendly trails. — Hannah</div></div>
+        </section>
+        <section>
+          <h2 class="jp-h jp-h--bar">Good to know</h2>
+          <table class="jp-table" style="margin-top:6px"><tr><th>Check-in / out</th><td>After 3:00 pm / before 10:30 am · self check-in with keypad</td></tr><tr><th>Cancellation</th><td>Free until 7 days before check-in; 50% refund after that until 48 hours before</td></tr><tr><th>House rules</th><td>No parties · quiet hours 10 pm–7 am · max 4 guests · no smoking</td></tr><tr><th>Safety</th><td>Smoke alarm, CO alarm, first-aid kit, life jackets for the dock</td></tr></table>
+        </section>
+        <section class="jp-faq" aria-label="FAQ">
+          <h2 class="jp-h jp-h--bar" style="margin-bottom:6px">Questions guests ask</h2>
+          <details><summary>Is the wood stove safe for first-timers?</summary><div>Yes. There's a laminated guide by the stove and firewood stacked on the deck. Mara is a phone call away.</div></details>
+          <details><summary>Can we swim from the dock?</summary><div>Yes, from June to September. The water is cold; the dock has a ladder.</div></details>
+          <details><summary>Is there mobile signal?</summary><div>Patchy. The fibre Wi-Fi works everywhere in the cabin, including the deck.</div></details>
+        </section>
+      </div>
+
+      <aside class="book" aria-label="Reserve">
+        <div class="jp-price"><span class="jp-price__now"><small>$</small>184</span><span class="jp-price__tax">/ night</span></div>
+        <div class="jp-rankline" style="display:block;line-height:1.5">【7+ NIGHTS】 save 8% — <s>$1,288</s> $1,185 for 7 nights</div>
+        <div class="dates"><label>Check-in<span>Jan 12, 2027</span></label><label>Check-out<span>Jan 17, 2027</span></label><label>Guests<span>2 guests, 1 dog</span></label></div>
+        <a class="jp-btn jp-btn--block" href="#">Reserve</a>
+        <a class="jp-btn jp-btn--ghost jp-btn--block" href="#" style="font-size:15px">♡ Save to wishlist</a>
+        <p class="jp-fine jp-center" style="margin:0">You won't be charged yet</p>
+        <table class="sum"><tr><td>$184 × 5 nights</td><td>$920.00</td></tr><tr><td>Cleaning fee</td><td>$65.00</td></tr><tr><td>Pet fee</td><td>$25.00</td></tr><tr><td>Service fee (10%)</td><td>$101.00</td></tr><tr class="t"><td>Total before taxes</td><td>$1,111.00</td></tr></table>
+        <div class="jp-coupon"><span class="jp-coupon__v">$40</span><span class="jp-fine"><b>First-booking coupon</b> HOLLOW40 · stays of 3+ nights · applied at checkout</span></div>
+        <span class="jp-point">Earn 1,111 Pine Points on this stay</span>
+      </aside>
+    </div>
+
+    <section style="margin-top:14px">
+      <h2 class="jp-h">More stays near Lake Aurel</h2>
+      <div class="sim" style="margin-top:6px">
+        <a class="jp-card" href="#"><div class="jp-card__img"><img src="img/stay-lake-forest.jpg" alt="Lakeside cabin and forest" loading="lazy"></div><span class="jp-card__shop">Lake Aurel · sleeps 6</span><div class="jp-card__title">The Boathouse — kayaks included</div><div><span class="jp-stars" style="--pct:94%"></span> <b class="jp-review__score">4.7</b></div><div class="jp-price jp-price--s"><span class="jp-price__now"><small>$</small>212</span><span class="jp-price__tax">/ night</span></div></a>
+        <a class="jp-card" href="#"><div class="jp-card__img"><img src="img/stay-living.jpg" alt="Timber living room" loading="lazy"></div><span class="jp-card__shop">Aurel village · sleeps 4</span><div class="jp-card__title">Pinecone Loft above the bakery</div><div><span class="jp-stars" style="--pct:90%"></span> <b class="jp-review__score">4.5</b></div><div class="jp-price jp-price--s"><span class="jp-price__now"><small>$</small>148</span><span class="jp-price__tax">/ night</span></div></a>
+        <a class="jp-card" href="#"><div class="jp-card__img"><img src="img/stay-bedroom.jpg" alt="Bright bedroom" loading="lazy" style="object-position:50% 30%"></div><span class="jp-card__shop">North shore · sleeps 2</span><div class="jp-card__title">Sunrise Studio with hot tub</div><div><span class="jp-stars" style="--pct:96%"></span> <b class="jp-review__score">4.8</b></div><div class="jp-price jp-price--s"><span class="jp-price__now"><small>$</small>169</span><span class="jp-price__tax">/ night</span></div></a>
+        <a class="jp-card" href="#"><div class="jp-card__img"><img src="img/stay-lake-cabin.jpg" alt="Wooden house by the lake" loading="lazy" style="object-position:20% 50%"></div><span class="jp-card__shop">Ridge Road · sleeps 8</span><div class="jp-card__title">Ridge House — big table, bigger views</div><div><span class="jp-stars" style="--pct:92%"></span> <b class="jp-review__score">4.6</b></div><div class="jp-price jp-price--s"><span class="jp-price__now"><small>$</small>296</span><span class="jp-price__tax">/ night</span></div></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="jp-footer"><div class="jp-footgrid"><div><h3>Hollow &amp; Pine</h3><ul><li><a href="#">About</a></li><li><a href="#">Careers</a></li><li><a href="#">Press</a></li></ul></div><div><h3>Hosting</h3><ul><li><a href="#">List your place</a></li><li><a href="#">Host guide</a></li></ul></div><div><h3>Support</h3><ul><li><a href="#">Help centre</a></li><li><a href="#">Cancellation options</a></li><li><a href="#">Contact</a></li></ul></div></div>
+    © 2026 Hollow &amp; Pine Stays — a fictional brand for a design demo; the listing, host and reviews are made up. Photos from Pexels; see <a href="../../references/image-credits.md">image credits</a>.</footer>
+  <div class="mobilebar"><div class="jp-price"><span class="jp-price__now"><small>$</small>184</span><span class="jp-price__tax">/ night</span></div><a class="jp-btn" href="#">Reserve</a></div>
+</div>
+</body>
+</html>
