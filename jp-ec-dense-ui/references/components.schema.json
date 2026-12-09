@@ -1,0 +1,588 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/jp-ec-dense-ui/components.schema.json",
+  "title": "jp-ec-dense-ui component catalogue v1",
+  "description": "Flat list of components (id + component + props; children are ids), shaped like an A2UI updateComponents payload. One component must have id \"root\".",
+  "type": "object",
+  "properties": {
+    "catalogId": {
+      "const": "jp-ec-dense-ui/v1"
+    },
+    "components": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/Badge"
+          },
+          {
+            "$ref": "#/$defs/SaleBanner"
+          },
+          {
+            "$ref": "#/$defs/PriceBlock"
+          },
+          {
+            "$ref": "#/$defs/Countdown"
+          },
+          {
+            "$ref": "#/$defs/RankingBadge"
+          },
+          {
+            "$ref": "#/$defs/ReviewStars"
+          },
+          {
+            "$ref": "#/$defs/ProductCard"
+          },
+          {
+            "$ref": "#/$defs/ShopHeader"
+          },
+          {
+            "$ref": "#/$defs/Section"
+          },
+          {
+            "$ref": "#/$defs/Grid"
+          },
+          {
+            "$ref": "#/$defs/Row"
+          },
+          {
+            "$ref": "#/$defs/Stack"
+          },
+          {
+            "$ref": "#/$defs/Cta"
+          },
+          {
+            "$ref": "#/$defs/SpecTable"
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "components"
+  ],
+  "$defs": {
+    "Badge": {
+      "type": "object",
+      "description": "Small label. bracket=true renders inline red 【…】 text. Maps to <Badge> / .jp-badge / .jp-bracket.",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "component": {
+          "const": "Badge"
+        },
+        "text": {
+          "type": "string"
+        },
+        "tone": {
+          "enum": [
+            "red",
+            "yellow",
+            "orange",
+            "outline",
+            "dark"
+          ]
+        },
+        "large": {
+          "type": "boolean"
+        },
+        "bracket": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "component",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "SaleBanner": {
+      "type": "object",
+      "description": "Gradient hero/event banner. Wrap highlight in **…** inside title. Maps to <SaleBanner> / .jp-banner.",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "component": {
+          "const": "SaleBanner"
+        },
+        "kicker": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "sub": {
+          "type": "string"
+        },
+        "variant": {
+          "enum": [
+            "red",
+            "yellow"
+          ]
+        },
+        "burstText": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "component",
+        "title"
+      ],
+      "additionalProperties": false
+    },
+    "PriceBlock": {
+      "type": "object",
+      "description": "List price struck through + big red price + % off. Integers in JPY. Maps to <PriceBlock> / .jp-price.",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "component": {
+          "const": "PriceBlock"
+        },
+        "price": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "listPrice": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "taxIncluded": {
+          "type": "boolean"
+        },
+        "points": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "small": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "component",
+        "price"
+      ],
+      "additionalProperties": false
+    },
+    "Countdown": {
+      "type": "object",
+      "description": "Countdown to a REAL deadline (ISO 8601). Maps to <Countdown> / .jp-countdown.",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "component": {
+          "const": "Countdown"
+        },
+        "until": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "label": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "component",
+        "until"
+      ],
+      "additionalProperties": false
+    },
+    "RankingBadge": {
+      "type": "object",
+      "description": "Medal (1-3 gold/silver/bronze) or yellow text strip (line=true). Maps to <RankingBadge> / .jp-rank / .jp-rankline.",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "component": {
+          "const": "RankingBadge"
+        },
+        "rank": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "genre": {
+          "type": "string"
+        },
+        "line": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "component",
+        "rank"
+      ],
+      "additionalProperties": false
+    },
+    "ReviewStars": {
+      "type": "object",
+      "description": "Star bar + score + count. Maps to <ReviewStars> / .jp-stars.",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "component": {
+          "const": "ReviewStars"
+        },
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "href": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "id",
+        "component",
+        "score",
+        "count"
+      ],
+      "additionalProperties": false
+    },
+    "ProductCard": {
+      "type": "object",
+      "description": "Grid card with rank, image/emoji, 【bracket】 prefixes, price, stars, outline labels. Maps to <ProductCard> / .jp-card.",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "component": {
+          "const": "ProductCard"
+        },
+        "title": {
+          "type": "string"
+        },
+        "href": {
+          "type": "string"
+        },
+        "image": {
+          "type": "string"
+        },
+        "alt": {
+          "type": "string"
+        },
+        "emoji": {
+          "type": "string"
+        },
+        "shop": {
+          "type": "string"
+        },
+        "price": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "listPrice": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "points": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "rank": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "reviews": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "labels": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "brackets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "component",
+        "title",
+        "price"
+      ],
+      "additionalProperties": false
+    },
+    "ShopHeader": {
+      "type": "object",
+      "description": "Utility bar + logo + search + red tab nav + optional ticker. Maps to <ShopHeader> / .jp-shophead + .jp-tabs.",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "component": {
+          "const": "ShopHeader"
+        },
+        "name": {
+          "type": "string"
+        },
+        "tagline": {
+          "type": "string"
+        },
+        "ticker": {
+          "type": "string"
+        },
+        "tabs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "href": {
+                "type": "string"
+              },
+              "current": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "label",
+              "href"
+            ]
+          }
+        },
+        "utilityLinks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "href": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "href"
+            ]
+          }
+        }
+      },
+      "required": [
+        "id",
+        "component",
+        "name",
+        "tabs"
+      ],
+      "additionalProperties": false
+    },
+    "Section": {
+      "type": "object",
+      "description": "Heading band + children. Maps to .jp-h (+ --bar / --yellow) followed by children.",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "component": {
+          "const": "Section"
+        },
+        "heading": {
+          "type": "string"
+        },
+        "style": {
+          "enum": [
+            "red",
+            "bar",
+            "yellow"
+          ]
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "ids of child components (flat list, A2UI-style)"
+        }
+      },
+      "required": [
+        "id",
+        "component",
+        "heading",
+        "children"
+      ],
+      "additionalProperties": false
+    },
+    "Grid": {
+      "type": "object",
+      "description": "Dense card grid (2 columns on mobile). Maps to .jp-grid / .jp-grid--4.",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "component": {
+          "const": "Grid"
+        },
+        "columns": {
+          "enum": [
+            2,
+            4,
+            5
+          ]
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "ids of child components (flat list, A2UI-style)"
+        }
+      },
+      "required": [
+        "id",
+        "component",
+        "children"
+      ],
+      "additionalProperties": false
+    },
+    "Row": {
+      "type": "object",
+      "description": "Wrapping flex row, 6px gap. Maps to .jp-row.",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "component": {
+          "const": "Row"
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "ids of child components (flat list, A2UI-style)"
+        }
+      },
+      "required": [
+        "id",
+        "component",
+        "children"
+      ],
+      "additionalProperties": false
+    },
+    "Stack": {
+      "type": "object",
+      "description": "Vertical stack, 6px gap. Maps to .jp-stack.",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "component": {
+          "const": "Stack"
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "ids of child components (flat list, A2UI-style)"
+        }
+      },
+      "required": [
+        "id",
+        "component",
+        "children"
+      ],
+      "additionalProperties": false
+    },
+    "Cta": {
+      "type": "object",
+      "description": "Big bevelled call-to-action button. Maps to .jp-btn (+ --red / --ghost / --block).",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "component": {
+          "const": "Cta"
+        },
+        "text": {
+          "type": "string"
+        },
+        "href": {
+          "type": "string"
+        },
+        "variant": {
+          "enum": [
+            "orange",
+            "red",
+            "ghost"
+          ]
+        },
+        "block": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "component",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "SpecTable": {
+      "type": "object",
+      "description": "Label/value rows with pink header cells. Maps to .jp-table.",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "component": {
+          "const": "SpecTable"
+        },
+        "rows": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "value": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "value"
+            ]
+          }
+        }
+      },
+      "required": [
+        "id",
+        "component",
+        "rows"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

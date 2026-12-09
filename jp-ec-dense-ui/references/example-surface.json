@@ -1,0 +1,21 @@
+{
+  "catalogId": "jp-ec-dense-ui/v1",
+  "components": [
+    { "id": "root", "component": "Stack", "children": ["head", "banner", "perks", "price", "cta", "rank", "specs", "more"] },
+    { "id": "head", "component": "ShopHeader", "name": "しばシューター.shop", "tagline": "ブラウザゲーム専門店",
+      "tabs": [{ "label": "TOP", "href": "#", "current": true }, { "label": "ランキング", "href": "#rank" }, { "label": "レビュー", "href": "#reviews" }],
+      "ticker": "【開店記念】全ステージ今だけ無料開放中！" },
+    { "id": "banner", "component": "SaleBanner", "kicker": "＼ 開店記念 ／ インストール不要", "title": "柴犬が撃つ、撃つ、**撃つ！**", "sub": "全ステージ完全無料", "burstText": "今だけ0円!" },
+    { "id": "perks", "component": "Row", "children": ["p1", "p2", "cd"] },
+    { "id": "p1", "component": "Badge", "text": "送料無料", "large": true },
+    { "id": "p2", "component": "Badge", "text": "登録不要", "tone": "orange", "large": true },
+    { "id": "cd", "component": "Countdown", "until": "2026-12-31T23:59:59+09:00", "label": "セール終了まであと" },
+    { "id": "price", "component": "PriceBlock", "price": 0, "listPrice": 1980, "points": 100 },
+    { "id": "cta", "component": "Cta", "text": "▶ 今すぐ無料で遊ぶ", "href": "/play", "block": true },
+    { "id": "rank", "component": "RankingBadge", "rank": 1, "genre": "ブラウザゲーム週間", "line": true },
+    { "id": "specs", "component": "SpecTable", "rows": [{ "label": "対応端末", "value": "PC / スマホ" }, { "label": "プレイ時間", "value": "1ステージ約3分" }] },
+    { "id": "more", "component": "Grid", "columns": 4, "children": ["c1", "c2"] },
+    { "id": "c1", "component": "ProductCard", "title": "ねこランナー 3Dで走る！", "brackets": ["無料"], "price": 0, "listPrice": 980, "rank": 2, "score": 4.4, "reviews": 412, "emoji": "🐈" },
+    { "id": "c2", "component": "ProductCard", "title": "しばパズル 脳トレ", "brackets": ["新着"], "price": 0, "listPrice": 700, "rank": 3, "score": 4.2, "reviews": 208, "emoji": "🧩" }
+  ]
+}
