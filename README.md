@@ -59,6 +59,56 @@ Then ask something like "Make this game's landing page look like a Japanese e-co
 ### Generative UI
 See [`jp-ec-dense-ui/references/generative-ui.md`](jp-ec-dense-ui/references/generative-ui.md). It has a system-prompt snippet to paste into Gemini and similar models, and explains how to use declarative JSON (a flat component list in the style of Google's A2UI).
 
+## Usage
+
+### 1. Just ask your agent (easiest)
+After installing, open the project in Cursor or Claude Code and ask in plain words. The agent reads `SKILL.md` and copies the CSS/components into your project for you. Example prompts:
+
+- "Make this game's landing page look like a Japanese e-commerce site (jp-ec-dense-ui)."
+- "Add a 楽天-style sale banner with a countdown to the top of `index.html`."
+- "Turn the product list into a dense Japanese shop grid with ranking badges and review stars."
+
+If the agent doesn't pick it up on its own, mention the skill by name: "use the jp-ec-dense-ui skill".
+
+### 2. Use the CSS directly (plain HTML)
+Copy `jp-ec-dense-ui/assets/jp-ec.css` into your site, then:
+
+```html
+<link rel="stylesheet" href="jp-ec.css">
+<body class="jp-root">
+  <div class="jp-page">
+    <span class="jp-badge">送料無料</span>
+    <div class="jp-price">
+      <span class="jp-price__old">¥1,980</span>
+      <span class="jp-price__now">980<small>円</small></span>
+    </div>
+  </div>
+</body>
+```
+
+Open `assets/demo/index.html` in a browser to see every component, and copy the parts you need.
+
+### 3. Use the React components
+Copy `jp-ec-dense-ui/assets/react/` and `jp-ec.css` into your project (React 18+, no other dependencies):
+
+```tsx
+import "./jp-ec.css";
+import { Badge, PriceBlock, Countdown } from "./react";
+
+export function Hero() {
+  return (
+    <>
+      <Badge tone="yellow" bracket>送料無料</Badge>
+      <PriceBlock price={980} listPrice={1980} points={10} />
+      <Countdown until="2026-12-31T23:59:59+09:00" />
+    </>
+  );
+}
+```
+
+### 4. Generative UI (Gemini etc.)
+Paste the system-prompt snippet from `references/generative-ui.md` into your Gemini / LLM call and serve `jp-ec.css` with the generated page. For JSON-based UIs, give the model `components.schema.json` and render its output with `GenUiRenderer`.
+
 ## 日本語
 
 日本の通販サイト風（情報がぎっしり、バナーだらけ、赤・黄・オレンジ、【】ラベル、「今だけ！」の吹き出し）のUIを作るための **Agent Skill** です。Cursor のクラウドエージェント、Claude Code などのコーディングエージェントから使える、オープンな Agent Skills 形式（`SKILL.md` + 補助ファイル）になっています。
@@ -122,6 +172,26 @@ cp -r /tmp/jp-ec-dense-ui/jp-ec-dense-ui .cursor/skills/
 
 #### 生成UI（Generative UI）で使う
 [`jp-ec-dense-ui/references/generative-ui.md`](jp-ec-dense-ui/references/generative-ui.md) を参照してください。Gemini などに貼り付けて使うシステムプロンプトのスニペットと、宣言的なJSON（Google の A2UI 風のフラットなコンポーネントリスト）で使う方法をまとめています。
+
+### 使い方
+
+#### 1. エージェントに頼むだけ（いちばん簡単）
+インストールしたら、Cursor や Claude Code でプロジェクトを開いて普通に頼むだけです。エージェントが `SKILL.md` を読んで、必要な CSS や部品をプロジェクトにコピーしてくれます。例：
+
+- 「このゲームのLPを日本の通販サイト風にして（jp-ec-dense-ui）」
+- 「`index.html` の上に、カウントダウン付きの楽天っぽいセールバナーを足して」
+- 「商品一覧を、ランキングバッジとレビューの★付きのぎっしりしたグリッドにして」
+
+うまく反応しないときは「jp-ec-dense-ui スキルを使って」と名前を出してください。
+
+#### 2. CSS だけ使う（素のHTML）
+`jp-ec-dense-ui/assets/jp-ec.css` をサイトにコピーして、`<body class="jp-root">` の中で `jp-badge` や `jp-price` などのクラスを使います（上の英語セクションの例を参照）。`assets/demo/index.html` をブラウザで開くと全部品が見られるので、欲しい部分をコピーしてください。
+
+#### 3. React の部品を使う
+`assets/react/` と `jp-ec.css` をプロジェクトにコピーして、`import { Badge, PriceBlock, Countdown } from "./react";` のように使います（React 18以上、ほかの依存なし）。
+
+#### 4. 生成UI（Gemini など）
+`references/generative-ui.md` のシステムプロンプトを Gemini などに貼り付け、生成されたページと一緒に `jp-ec.css` を配信します。JSONで画面を組む場合は、`components.schema.json` をモデルに渡して、出力を `GenUiRenderer` で表示します。
 
 ## License
 
