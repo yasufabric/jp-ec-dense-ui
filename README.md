@@ -36,17 +36,25 @@ docs/                           スクリーンショット
 ### Cursor（クラウドエージェントを含む）
 リポジトリのルートに `.cursor/skills/` を作り、このリポジトリの `jp-ec-dense-ui/` フォルダをそのままコピーします。
 
+プロジェクトのルートで1行実行するだけです（Node.js が必要）。
+
 ```bash
-mkdir -p .cursor/skills
-cp -r /path/to/jp-ec-dense-ui-repo/jp-ec-dense-ui .cursor/skills/
+npx degit yasufabric/jp-ec-dense-ui/jp-ec-dense-ui .cursor/skills/jp-ec-dense-ui
 ```
 
 ### Claude Code
 `.claude/skills/` にコピーします。
 
 ```bash
-mkdir -p .claude/skills
-cp -r /path/to/jp-ec-dense-ui-repo/jp-ec-dense-ui .claude/skills/
+npx degit yasufabric/jp-ec-dense-ui/jp-ec-dense-ui .claude/skills/jp-ec-dense-ui
+```
+
+Node.js を使わない場合は、リポジトリを clone して `jp-ec-dense-ui/` フォルダをコピーしてもOKです。
+
+```bash
+git clone --depth 1 https://github.com/yasufabric/jp-ec-dense-ui /tmp/jp-ec-dense-ui
+mkdir -p .cursor/skills   # Claude Code なら .claude/skills
+cp -r /tmp/jp-ec-dense-ui/jp-ec-dense-ui .cursor/skills/
 ```
 
 あとは「このゲームのLPを楽天っぽい日本のECサイト風にして」のように頼むと、スキルが読み込まれます。
@@ -58,7 +66,7 @@ cp -r /path/to/jp-ec-dense-ui-repo/jp-ec-dense-ui .claude/skills/
 
 A portable Agent Skill that teaches coding agents (Cursor cloud agents, Claude Code, etc.) to build UIs in the dense, loud "Japanese e-commerce portal" style. It ships a dependency-free CSS design system, small React components, a demo page, and a JSON component catalogue for generative-UI / A2UI-style pipelines.
 
-- Install: copy the `jp-ec-dense-ui/` folder into `.cursor/skills/` (Cursor) or `.claude/skills/` (Claude Code) of your repository.
+- Install: `npx degit yasufabric/jp-ec-dense-ui/jp-ec-dense-ui .cursor/skills/jp-ec-dense-ui` (Cursor) or `... .claude/skills/jp-ec-dense-ui` (Claude Code), run from your repository root.
 - Generative UI: see [`jp-ec-dense-ui/references/generative-ui.md`](jp-ec-dense-ui/references/generative-ui.md).
 - The demo is a parody: prices, reviews and rankings are fictional. This project is not affiliated with any e-commerce company.
 
